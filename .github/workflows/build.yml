@@ -1,9 +1,10 @@
+[System.IO.File]::WriteAllText("$PWD\.github\workflows\build.yml", @"
 name: Build iOS IPA
 on: [push]
 
 jobs:
   build:
-    runs-on: macos-latest
+    runs-on: macos-15
     steps:
       - uses: actions/checkout@v4
       - uses: actions/setup-node@v4
@@ -14,14 +15,19 @@ jobs:
       - name: Compiler l'application
         run: |
           cd ios/App
-          xcodebuild -project App.xcodeproj -scheme App -configuration Release -sdk iphoneos CODE_SIGNING_ALLOWED=NO build
-      - name: Créer le fichier IPA
+          xcodebuild -project App.xcodeproj -scheme App -configuration Release -sdk iphoneos -derivedDataPath build CODE_SIGNING_ALLOWED=NO build
+      - name: Creer le fichier IPA
         run: |
           mkdir -p Payload
-          cp -r ios/App/build/Release-iphoneos/App.app Payload/
+          cp -r ios/App/build/Build/Products/Release-iphoneos/App.app Payload/
           zip -r MonApp.ipa Payload
       - name: Sauvegarder le IPA
         uses: actions/upload-artifact@v4
         with:
           name: MonApp-IPA
           path: MonApp.ipa
+"@)
+
+git add .
+git commit -m "Fix UTF8 BOM"
+git push
