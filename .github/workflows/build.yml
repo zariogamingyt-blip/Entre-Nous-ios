@@ -1,10 +1,9 @@
-[System.IO.File]::WriteAllText("$PWD\.github\workflows\build.yml", @"
 name: Build iOS IPA
 on: [push]
 
 jobs:
   build:
-    runs-on: macos-15
+    runs-on: macos-14
     steps:
       - uses: actions/checkout@v4
       - uses: actions/setup-node@v4
@@ -26,8 +25,3 @@ jobs:
         with:
           name: MonApp-IPA
           path: MonApp.ipa
-"@)
-
-git add .
-git commit -m "Fix UTF8 BOM"
-git push
